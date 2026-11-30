@@ -1,0 +1,9 @@
+{
+  "queries": [
+    "project management software"
+  ],
+  "maxPagesPerQuery": 1,
+  "maxResults": 5,
+  "countryCode": "us",
+  "languageCode": "en"
+}

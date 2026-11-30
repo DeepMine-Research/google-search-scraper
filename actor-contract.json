@@ -1,0 +1,51 @@
+{
+  "actor": "deepmine/google-search-scraper",
+  "verifiedOnUtc": "2026-11-30",
+  "defaultBuild": "0.12.17",
+  "inputFields": [
+    "queries",
+    "maxPagesPerQuery",
+    "maxResults",
+    "countryCode",
+    "languageCode"
+  ],
+  "outputFields": {
+    "searchQuery": {
+      "source": "dataset view"
+    },
+    "position": {
+      "source": "dataset view"
+    },
+    "title": {
+      "source": "dataset view"
+    },
+    "url": {
+      "source": "dataset view"
+    },
+    "domain": {
+      "source": "dataset view"
+    },
+    "description": {
+      "source": "dataset view"
+    },
+    "page": {
+      "source": "dataset view"
+    }
+  },
+  "pricingEffectiveSince": "2026-10-30T19:48:10.000Z",
+  "events": [
+    {
+      "key": "apify-default-dataset-item",
+      "name": "Search result",
+      "description": "One Google search result in your dataset (with its real URL; related searches and AI Overview included). Charged once per result per query and locale; failed and empty searches are free.",
+      "usdPerEvent": {
+        "FREE": "0.00018",
+        "BRONZE": "0.00015",
+        "SILVER": "0.00013",
+        "GOLD": "0.00012",
+        "PLATINUM": "0.00012",
+        "DIAMOND": "0.00012"
+      }
+    }
+  ]
+}
