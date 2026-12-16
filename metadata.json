@@ -2,15 +2,18 @@
   "repo": "google-search-scraper",
   "actor": "deepmine/google-search-scraper",
   "homepage": "https://apify.com/deepmine/google-search-scraper",
-  "description": "Google Search Scraper via Apify, with Python, Node.js, curl, MCP, and n8n examples.",
+  "description": "Google Search scraper and SERP API on Apify: organic results, positions and AI Overview by country and language. Python, Node.js, cURL, n8n and MCP examples.",
   "topics": [
+    "apify",
+    "apify-actor",
     "google-search-scraper",
     "google-serp-api",
+    "serp-api",
     "serp-scraper",
+    "rank-tracking",
     "seo-monitoring",
-    "mcp-server",
-    "n8n-workflow",
-    "apify-actor",
-    "web-scraping"
+    "web-scraping",
+    "mcp",
+    "n8n"
   ]
 }
