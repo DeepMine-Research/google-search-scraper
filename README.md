@@ -7,13 +7,67 @@ Collect organic Google results and track search positions by country and languag
 >
 > **Running 100k+ rows a month?** Email [enterprise@preternix.com](mailto:enterprise@preternix.com) for a free 1,000-row side-by-side test and a Business plan cost projection.
 
-Try it with your `APIFY_TOKEN` set. The run stops at $0.05:
+## Copy-paste quickstart
+
+Each snippet runs [Google Search Scraper](https://apify.com/deepmine/google-search-scraper) by its permanent Actor ID, `uc5ZtP1Rj3ehlCb5K`, which stays the same even if the Actor is renamed. `maxTotalChargeUsd` stops the run at $0.05, well above what this small test costs at the price above.
+
+Copy your `APIFY_TOKEN` from the [Apify integrations settings](https://console.apify.com/settings/integrations) first.
+
+**Python** (`pip install "apify-client>=3"`)
+
+```python
+import os
+from decimal import Decimal
+
+from apify_client import ApifyClient
+
+client = ApifyClient(os.environ["APIFY_TOKEN"])
+run = client.actor("uc5ZtP1Rj3ehlCb5K").call(  # Google Search Scraper
+    run_input={
+        "queries": ["project management software"],
+        "maxPagesPerQuery": 1,
+        "maxResults": 10,
+    },
+    max_total_charge_usd=Decimal("0.05"),
+)
+for item in client.dataset(run.default_dataset_id).iterate_items():
+    print(item)
+```
+
+**Node.js or TypeScript** (`npm install apify-client`, save as `quickstart.mjs` or `quickstart.ts`)
+
+```typescript
+import { ApifyClient } from 'apify-client';
+
+const client = new ApifyClient({ token: process.env.APIFY_TOKEN });
+const run = await client.actor('uc5ZtP1Rj3ehlCb5K').call( // Google Search Scraper
+  {
+    queries: ['project management software'],
+    maxPagesPerQuery: 1,
+    maxResults: 10,
+  },
+  { maxTotalChargeUsd: 0.05 },
+);
+const { items } = await client.dataset(run.defaultDatasetId).listItems();
+console.log(items);
+```
+
+**cURL** (waits for the run, then prints the dataset as JSON)
 
 ```bash
-curl -s -X POST "https://api.apify.com/v2/acts/deepmine~google-search-scraper/run-sync-get-dataset-items?maxTotalChargeUsd=0.05" \
-  -H "Authorization: Bearer $APIFY_TOKEN" -H "Content-Type: application/json" \
-  -d '{"queries":["project management software"],"maxPagesPerQuery":1,"maxResults":5,"countryCode":"us","languageCode":"en"}'
+curl -sS -X POST "https://api.apify.com/v2/acts/uc5ZtP1Rj3ehlCb5K/run-sync-get-dataset-items?maxTotalChargeUsd=0.05" \
+  -H "Authorization: Bearer $APIFY_TOKEN" \
+  -H "Content-Type: application/json" \
+  -d '{"queries":["project management software"],"maxPagesPerQuery":1,"maxResults":10}'
 ```
+
+Ready inputs in [examples/presets](examples/presets), each checked against the Actor's input schema on December 15, 2026:
+
+- [`quickstart.json`](examples/presets/quickstart.json): the input above, the first 10 results for one query.
+- [`uk-rank-tracking.json`](examples/presets/uk-rank-tracking.json): 2 pages of UK results for two queries.
+- [`one-site-search.json`](examples/presets/one-site-search.json): results from a single domain.
+
+The same ID is on the Actor's **API** tab in Apify Console. The name `deepmine/google-search-scraper` works too (`deepmine~google-search-scraper` in REST URLs).
 
 ## Quick start
 
