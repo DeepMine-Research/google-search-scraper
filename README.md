@@ -1,10 +1,31 @@
 # Google Search Scraper
 
-Collect organic Google results and track search positions by country and language. These examples call the hosted [Apify Actor](https://apify.com/deepmine/google-search-scraper) and return its default dataset as JSON.
+## Switch from Apify's Google Search Scraper in 10 seconds
+
+**From $0.12/1K Google Search results, all-in, $0 start, no login. 1.5x cheaper per result than the most used Google Search scraper on Apify.** Change one Actor ID, then check the differences below:
+
+```diff
+- run = client.actor("apify/google-search-scraper").call(run_input=run_input)
++ run = client.actor("deepmine/google-search-scraper").call(run_input=run_input)
+```
 
 <!-- price-sync: actor=deepmine/google-search-scraper -->
-> **All-in price, checked December 15, 2026:** [Google Search Scraper](https://apify.com/deepmine/google-search-scraper) costs $0.18 on Free and $0.12 on Business per 1,000 search results, related searches and AI Overview included, with no start fee.
->
+| Price per 1,000 results | This Actor | `apify/google-search-scraper` | Cheaper |
+| --- | ---: | ---: | ---: |
+| Free | **$0.18** | $0.45 | 2.5x |
+| Starter | **$0.15** | $0.25 | 1.6x |
+| Scale | **$0.13** | $0.195 | 1.5x |
+| Business | **$0.12** | $0.18 | 1.5x |
+| Start fee | **$0** | $0.00005 per GB of memory | |
+
+USD per 1,000 results, Apify Store list prices checked December 22, 2026. Apify's Actor lists $2.50 per 1,000 result pages on Starter, so its column assumes 10 results a page. The headline is the smallest gap of the four plans, rounded down. Its add-ons are left out. You need an Apify account and token to run it.
+
+**Input mapping:** `maxPagesPerQuery`, `countryCode`, `languageCode` and `mobileResults` keep their names. Send `queries` as a list instead of one block of text, `locationUule` as `uule`, and `quickDateRange` as `tbs`. You get one row per result instead of one object per page. Not offered: paid ads.
+
+**Ready to import:** the [n8n workflow](n8n/workflow.json) and [MCP config](mcp/config.json) in this repo. More n8n, Make and MCP files are in [our templates](https://github.com/Preternix/apify-n8n-templates) and on [preternix.com](https://preternix.com/templates/). See also the [Actor's page](https://preternix.com/scrapers/google-search-scraper/) there.
+
+Collect organic Google results and track search positions by country and language. These examples call the hosted [Apify Actor](https://apify.com/deepmine/google-search-scraper) and return its default dataset as JSON.
+
 > **Running 100k+ rows a month?** Email [enterprise@preternix.com](mailto:enterprise@preternix.com) for a free 1,000-row side-by-side test and a Business plan cost projection.
 
 ## Copy-paste quickstart
@@ -164,9 +185,9 @@ Selected fields from the hosted dataset definition. Availability varies by recor
 
 ## Pricing
 
-USD per 1,000 events, checked on 2026-12-15 (UTC). Your Apify plan determines the tier. Check [current pricing](https://apify.com/deepmine/google-search-scraper/pricing) before running at scale.
+USD per 1,000 events, checked December 22, 2026. Your Apify plan sets the price. Check [current pricing](https://apify.com/deepmine/google-search-scraper/pricing) before running at scale.
 
-| Event | FREE | BRONZE | SILVER | GOLD | PLATINUM | DIAMOND | When charged |
+| Event | Free | Starter | Scale | Business | Platinum | Diamond | When charged |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | --- |
 | Search result | $0.18 | $0.15 | $0.13 | $0.12 | $0.12 | $0.12 | One Google search result in your dataset (with its real URL; related searches and AI Overview included). Charged once per result per query and locale; failed and empty searches are free. |
 
